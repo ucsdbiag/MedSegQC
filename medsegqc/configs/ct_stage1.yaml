@@ -1,0 +1,18 @@
+zoo_csv: /path/to/zoo_ct/index/synthetic.csv
+out_dir: runs/ct_stage1
+init_from: null
+
+optimizer: adam
+lr: 1.0e-4
+weight_decay: 1.0e-5
+warmup_epochs: 0
+epochs: 100
+patience: 15
+save_top_k: 1
+save_last: false
+
+batch_size: 8
+gpus: [0]
+num_workers: 4
+organ_loss_weight: 0.1
+seed: 42

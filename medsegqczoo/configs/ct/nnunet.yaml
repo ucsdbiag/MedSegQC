@@ -1,0 +1,20 @@
+# nnU-Net v2 (3d_fullres, fold 0) on TotalSegmentator CT (paper zoo).
+model:
+  name: nnunet
+  dataset_id: 100
+  dataset_name: TotalSegSubset
+  configuration: 3d_fullres
+  fold: 0
+
+data:
+  dataset_root: /path/to/Totalsegmentator_dataset_v201
+  modality: ct
+
+training:
+  gpus: "0"
+  checkpoint_epochs: [10, 20, 50, 80, 100, 120, 160, 200]
+
+paths:
+  nnunet_raw: /path/to/nnUNet_data/nnUNet_raw
+  nnunet_preprocessed: /path/to/nnUNet_data/nnUNet_preprocessed
+  nnunet_results: /path/to/nnUNet_data/nnUNet_results

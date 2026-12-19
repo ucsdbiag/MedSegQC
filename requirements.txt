@@ -1,0 +1,16 @@
+torch>=2.0
+monai>=1.3
+pytorch-lightning>=2.0
+nibabel
+numpy
+scipy
+scikit-learn
+h5py
+pyyaml
+tensorboard
+# rebuilding MedSegQCZoo with nnU-Net
+nnunetv2
+# demo notebook
+matplotlib
+SciencePlots
+jupyter

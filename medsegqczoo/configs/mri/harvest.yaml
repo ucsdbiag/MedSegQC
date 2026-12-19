@@ -1,0 +1,19 @@
+# Real-segmenter part of MedSegQCZoo-MRI. Checkpoint folders come from each segmenter config.
+modality: mri
+dataset_root: /path/to/TotalsegmentatorMRI_dataset_v200
+out_dir: /path/to/zoo_mri
+splits: [train, val, test]
+min_organs: 1
+
+architectures:
+  swinunetr: {config: medsegqczoo/configs/mri/swinunetr.yaml}
+  resnet_unet: {config: medsegqczoo/configs/mri/resnet_unet.yaml}
+  unet: {config: medsegqczoo/configs/mri/unet.yaml}
+  nnunet: {config: medsegqczoo/configs/mri/nnunet.yaml, include_final: true}
+include_best: true
+
+sliding_window_overlap: 0.5
+sw_batch_size: 1
+rows_per_shard: 2048
+num_gpus: 4
+world_size: 12

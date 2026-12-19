@@ -1,0 +1,20 @@
+# nnU-Net v2 (3d_fullres, fold 0) on TotalSegmentator-MRI (paper zoo).
+model:
+  name: nnunet
+  dataset_id: 200
+  dataset_name: TotalSegMRISubset
+  configuration: 3d_fullres
+  fold: 0
+
+data:
+  dataset_root: /path/to/TotalsegmentatorMRI_dataset_v200
+  modality: mri
+
+training:
+  gpus: "0"
+  checkpoint_epochs: [10, 20, 50, 80, 100, 120, 160, 200]
+
+paths:
+  nnunet_raw: /path/to/nnUNet_data_mri/nnUNet_raw
+  nnunet_preprocessed: /path/to/nnUNet_data_mri/nnUNet_preprocessed
+  nnunet_results: /path/to/nnUNet_data_mri/nnUNet_results

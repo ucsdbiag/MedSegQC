@@ -1,0 +1,35 @@
+# unet on TotalSegmentator-MRI (paper zoo). Spacing and patch follow nnU-Net's fingerprint of the
+# data (median spacing 3.0 x 1.19 x 1.19 mm); patches are drawn class-balanced.
+model:
+  name: unet
+  channels: [32, 64, 128, 256, 512]
+  strides: [2, 2, 2, 2]
+  num_res_units: 2
+  dropout: 0.1
+
+data:
+  dataset_root: /path/to/TotalsegmentatorMRI_dataset_v200
+  modality: mri
+  intensity: mri_clip01
+  spacing: [3.0, 1.1875, 1.1875]
+  patch_size: [64, 160, 192]
+  sampler: classes
+  class_ratios: [3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  cache_rate: 0.1
+  num_workers: 8
+
+training:
+  epochs: 300
+  batch_size: 4
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  loss: dicece
+  seed: 42
+  gpus: [0]
+  strategy: auto
+  val_interval: 10
+  checkpoint_epochs: [10, 20, 50, 80, 100, 120, 160, 200, 300]
+
+paths:
+  checkpoint_dir: /path/to/segmenters/mri/unet
+  log_dir: /path/to/segmenters/mri/logs
