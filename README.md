@@ -1,6 +1,20 @@
-# MedSegQC
+<div align="center">
 
-Reference-free quality control for 3D abdominal and pelvic segmentations: a lightweight network, trained on **MedSegQCZoo** (a diverse corpus of model-generated masks), predicts a mask's Dice from the image and mask alone.
+# MedSegQC: A Data-driven Approach for Quality Control of 3D Medical Image Segmentation
+
+### **Under Review at MIDL 2027**
+
+[Soumitri Chattopadhyay](https://soumitri2001.github.io) · [Basar Demir](https://basardemir.com) · [Yinzhu Jin](https://yinzhu-jin.github.io/) · [Marc Niethammer](https://scholar.google.com/citations?hl=en&user=KqtBi6MAAAAJ&view_op=list_works&sortby=pubdate)
+
+[UCSD Biomedical Image Analysis Group](https://cseweb.ucsd.edu/~mniethammer/)
+
+</div>
+
+**TL;DR:** Reference-free quality control for 3D abdominal and pelvic segmentations: a lightweight 3D network, trained on a diverse corpus of segmenter-harnessed masks, predicts Dice score for an image and mask pair.
+
+![Qualitative results](assets/qualitative.png)
+
+## Repository Structure
 
 ```text
 MedSegQC/
@@ -66,13 +80,6 @@ python -m medsegqc.evaluate --zoo_csv /path/to/zoo_ct/index/error_zoo.csv \
     --weights checkpoints/medsegqc_ct.pth --out_dir eval_ct
 ```
 
-![Qualitative results](assets/qualitative.png)
-
-## Tests
-
-```bash
-python -m pytest tests
-```
 
 ## Citation
 
